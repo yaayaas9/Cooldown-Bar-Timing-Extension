@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+version = project.mod_version
+group = 'yousef'
+base { archivesName = 'Cooldown-Bar-Timing-Extension' }
+
+// Any Geyser-Fabric jar of 2.13.0 or newer, put into libs. Its own libraries are inside it. Only Geyser's public API is
+// used, so the finished extension runs on every platform.
+def geyser = fileTree('libs') { include 'Geyser-Fabric*.jar' }
+def geyserLibraries = tasks.register('geyserLibraries', Sync) {
+    from { geyser.files.collect { zipTree(it) } }
+    include 'META-INF/jars/*.jar'
+    into layout.buildDirectory.dir('geyser')
+    doFirst { if (geyser.isEmpty()) throw new GradleException('Put a Geyser-Fabric jar into the libs folder first') }
+}
+
+dependencies {
+    compileOnly geyser
+    compileOnly fileTree(layout.buildDirectory.dir('geyser/META-INF/jars')) { builtBy geyserLibraries }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-proc:none'
+}
+
+def pack = tasks.register('pack', Zip) {
+    from 'pack'
+    archiveFileName = 'cooldown.mcpack'
+    destinationDirectory = layout.buildDirectory.dir('packs')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('extension.yml') { expand version: version }
+    from(pack)
+}
+
+jar { from('LICENSE', 'LICENSE-GEYSER') }

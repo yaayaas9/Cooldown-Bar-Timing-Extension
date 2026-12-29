@@ -1,0 +1,7 @@
+id: cooldownbartiming
+name: CooldownBarTiming
+main: yousef.cooldownbar.CooldownBarTiming
+api: 2.13.0
+version: ${version}
+authors:
+  - Yousef
