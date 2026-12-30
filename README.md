@@ -1,6 +1,6 @@
 # Cooldown Bar Timing extension
 
-A Geyser extension that moves Geyser's attack cooldown bar closer to Java's timing for Bedrock players. It is the [Cooldown Bar Timing pack](https://github.com/yaayaas9/Cooldown-Bar-Timing) as an extension, so there is no pack to install. Based on [GeyserIntegratedPack](https://github.com/GeyserMC/GeyserIntegratedPack) by GeyserMC.
+A Geyser extension that moves Geyser's attack cooldown bar closer to Java's timing for Bedrock players. It has the same cooldown bar as [Java-Like Animations](https://github.com/yaayaas9/Java-Like-Animations), without the animations, so there is no pack to install. Based on [GeyserIntegratedPack](https://github.com/GeyserMC/GeyserIntegratedPack) by GeyserMC.
 
 **The extension is not tested in a game yet.**
 
